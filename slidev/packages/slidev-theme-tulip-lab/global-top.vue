@@ -1,7 +1,13 @@
 <script setup lang="ts">
 import { computed } from 'vue'
 import { useDeckNavigation } from './composables/useDeckNavigation'
-import { getShellVisibility } from './utils/deckNavigation'
+import {
+  formatSessionLabel,
+  getShellVisibility,
+  OPTIONAL_STORY_INTENT_KEY,
+  OPTIONAL_STORY_QUERY_KEY,
+  type DeckSession,
+} from './utils/deckNavigation'
 import logo from './assets/tulip-logo.png'
 
 const {
@@ -15,17 +21,24 @@ const navigationMode = computed(() => {
   const value = nav.currentSlideRoute.value.meta.slide?.frontmatter?.navigation
   return typeof value === 'string' ? value : undefined
 })
+const navigationLabel = computed(() => {
+  const value = nav.currentSlideRoute.value.meta.slide?.frontmatter?.navigationLabel
+  return typeof value === 'string' && value.trim() ? value.trim() : undefined
+})
 const visibility = computed(() => getShellVisibility(
   nav.currentLayout.value,
   navigationMode.value,
-  Boolean(currentSection.value),
+  Boolean(currentSection.value || navigationLabel.value),
 ))
 const locationLabel = computed(() => {
+  if (navigationLabel.value)
+    return navigationLabel.value
+
   const section = currentSection.value
   if (!section)
     return ''
   if (currentSession.value)
-    return `${currentSession.value.code} · ${currentSession.value.title}`
+    return formatSessionLabel(currentSession.value)
   if (section.block)
     return `${section.block} · ${section.label}`
   return section.label
@@ -34,6 +47,24 @@ const showSessionNodes = computed(() => (
   visibility.value.showLocation
   && (currentSection.value?.sessions.length ?? 0) > 1
 ))
+
+function goToSession(session: DeckSession) {
+  if (!session.optionalStory) {
+    void nav.go(session.page)
+    return
+  }
+
+  localStorage.setItem(OPTIONAL_STORY_INTENT_KEY, Date.now().toString())
+  const path = nav.router.currentRoute.value.path.replace(/\/\d+$/, `/${session.page}`)
+  void nav.router.push({
+    path,
+    query: {
+      ...nav.router.currentRoute.value.query,
+      clicks: undefined,
+      [OPTIONAL_STORY_QUERY_KEY]: 'true',
+    },
+  })
+}
 </script>
 
 <template>
@@ -54,14 +85,14 @@ const showSessionNodes = computed(() => (
       <nav v-if="showSessionNodes" class="tulip-session-nodes" aria-label="Sessions in this section">
         <button
           v-for="(session, index) in currentSection?.sessions"
-          :key="session.code"
+          :key="`${session.code}-${session.page}`"
           class="tulip-session-node"
-          :class="{ active: currentSessionIndex === index }"
+          :class="{ active: currentSessionIndex === index, optional: session.optionalStory }"
           type="button"
-          :title="`${session.code} · ${session.title}`"
-          :aria-label="`Go to ${session.code} · ${session.title}`"
+          :title="session.optionalStory ? `Optional story · ${formatSessionLabel(session)} · click to play` : formatSessionLabel(session)"
+          :aria-label="session.optionalStory ? `Play optional story: ${formatSessionLabel(session)}` : `Go to ${formatSessionLabel(session)}`"
           :aria-current="currentSessionIndex === index ? 'step' : undefined"
-          @click="$nav.go(session.page)"
+          @click="goToSession(session)"
         />
         <span class="tulip-session-position">
           {{ currentSessionIndex >= 0
@@ -112,7 +143,7 @@ const showSessionNodes = computed(() => (
   background: color-mix(in srgb, var(--tulip-shell-ink) 10%, transparent);
   color: var(--tulip-shell-ink);
   font: inherit;
-  font-size: 0.66rem;
+  font-size: var(--tulip-caption-size);
   font-weight: 700;
   line-height: 1;
   text-overflow: ellipsis;
@@ -120,8 +151,15 @@ const showSessionNodes = computed(() => (
   cursor: pointer;
 }
 
-.tulip-location-current:hover {
+.tulip-location-current:hover,
+.tulip-location-current:focus-visible {
   background: color-mix(in srgb, var(--tulip-shell-ink) 17%, transparent);
+}
+
+.tulip-location-current:focus-visible,
+.tulip-session-node:focus-visible {
+  outline: 2px solid var(--tulip-shell-ink);
+  outline-offset: 2px;
 }
 
 .tulip-session-nodes {
@@ -143,15 +181,27 @@ const showSessionNodes = computed(() => (
 }
 
 .tulip-session-node:hover,
+.tulip-session-node:focus-visible,
 .tulip-session-node.active {
   background: var(--tulip-shell-ink);
   transform: scale(1.18);
 }
 
+.tulip-session-node.optional {
+  border: 1.5px solid var(--tulip-shell-ink);
+  background: transparent;
+}
+
+.tulip-session-node.optional:hover,
+.tulip-session-node.optional:focus-visible,
+.tulip-session-node.optional.active {
+  background: var(--tulip-shell-ink);
+}
+
 .tulip-session-position {
   margin-left: 0.2rem;
   color: color-mix(in srgb, var(--tulip-shell-ink) 62%, transparent);
-  font-size: 0.58rem;
+  font-size: var(--tulip-caption-size);
   white-space: nowrap;
 }
 

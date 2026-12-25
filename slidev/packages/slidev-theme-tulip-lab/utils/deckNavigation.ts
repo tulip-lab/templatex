@@ -2,12 +2,15 @@ export interface DeckSession {
   code: string
   title: string
   page: number
+  optionalStory: boolean
 }
 
 export interface DeckSection {
   label: string
   block?: string
   page: number
+  showInToc: boolean
+  showInNavigation: boolean
   tocExpand: boolean
   sessions: DeckSession[]
 }
@@ -15,10 +18,16 @@ export interface DeckSection {
 export interface NavigationFrontmatter {
   section?: unknown
   block?: unknown
+  toc?: unknown
+  navigation?: unknown
   tocExpand?: unknown
   session?: unknown
   sessionTitle?: unknown
+  optionalStory?: unknown
 }
+
+export const OPTIONAL_STORY_INTENT_KEY = 'tulip:optional-story-intent'
+export const OPTIONAL_STORY_QUERY_KEY = 'optional-story'
 
 export interface NavigationRoute {
   no: number
@@ -61,7 +70,9 @@ export function buildDeckSections(routes: NavigationRoute[]): DeckSection[] {
         label: sectionLabel,
         block: asLabel(frontmatter.block),
         page: route.no,
-        tocExpand: frontmatter.tocExpand === true,
+        showInToc: frontmatter.toc !== false,
+        showInNavigation: frontmatter.toc !== false && frontmatter.navigation !== false,
+        tocExpand: frontmatter.tocExpand !== false,
         sessions: [],
       }
       sections.push(currentSection)
@@ -75,14 +86,29 @@ export function buildDeckSections(routes: NavigationRoute[]): DeckSection[] {
       code: sessionCode,
       title: asLabel(frontmatter.sessionTitle) ?? sessionCode,
       page: route.no,
+      optionalStory: frontmatter.optionalStory === true,
     })
   }
 
   return sections
 }
 
+export function visibleDeckSections(sections: DeckSection[]): DeckSection[] {
+  return sections.filter(section => section.showInToc)
+}
+
+export function navigableDeckSections(sections: DeckSection[]): DeckSection[] {
+  return sections.filter(section => section.showInNavigation)
+}
+
 export function formatSectionLabel(section: DeckSection): string {
   return section.block ? `${section.block} ${section.label}` : section.label
+}
+
+export function formatSessionLabel(session: DeckSession): string {
+  return session.title === session.code
+    ? session.code
+    : `${session.code} · ${session.title}`
 }
 
 export function findActiveItem(sections: DeckSection[], page: number): ActiveDeckItem | undefined {

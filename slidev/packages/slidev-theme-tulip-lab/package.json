@@ -1,7 +1,7 @@
 {
   "name": "slidev-theme-tulip-lab",
-  "version": "0.1.0",
-  "description": "TULIP Lab theme for 16:10 Slidev courses and talks.",
+  "version": "0.4.1",
+  "description": "TULIP Lab theme for 16:10 Slidev courses and talks, including acknowledgements.",
   "type": "module",
   "license": "MIT",
   "repository": {
@@ -16,6 +16,7 @@
   "files": [
     "assets",
     "components",
+    "docs",
     "composables",
     "layouts",
     "styles",
@@ -23,6 +24,9 @@
     "global-bottom.vue",
     "global-top.vue",
     "LICENSE",
+    "LICENSE-BRAND-ASSETS.md",
+    "ASSET-NOTICES.md",
+    "THIRD_PARTY_NOTICES.md",
     "README.md"
   ],
   "scripts": {
@@ -32,6 +36,8 @@
     "access": "public"
   },
   "dependencies": {
+    "@fontsource/source-sans-3": "5.3.0",
+    "@fontsource/source-serif-4": "5.3.0",
     "qrcode.vue": "3.10.0"
   },
   "devDependencies": {

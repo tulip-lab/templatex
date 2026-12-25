@@ -29,6 +29,9 @@ importers:
 
   .:
     devDependencies:
+      '@playwright/test':
+        specifier: 1.57.0
+        version: 1.57.0
       hono:
         specifier: 4.13.28
         version: 4.13.28
@@ -38,9 +41,12 @@ importers:
       '@slidev/cli':
         specifier: 52.19.0
         version: 52.19.0(@nuxt/kit@3.21.11)(@oxc-project/types@0.156.0)(@types/markdown-it@14.2.0)(@types/node@22.20.1)(@vitejs/devtools-kit@0.4.12(@modelcontextprotocol/server@2.6.0)(cac@7.0.0)(srvx@0.12.7)(vite@8.2.6(@types/node@22.20.1)(esbuild@0.28.2)(jiti@2.7.0)(tsx@4.23.12)(yaml@2.9.0)))(@vue/compiler-sfc@3.5.42)(cac@7.0.0)(esbuild@0.28.2)(lightningcss@1.33.0)(markdown-it@14.3.4)(oxc-parser@0.131.0)(postcss@8.5.26)(rolldown@1.2.19)(srvx@0.12.7)(tsx@4.23.12)
-      slidev-addon-tulip-live:
+      slidev-addon-tulip-lab-live:
         specifier: workspace:*
-        version: link:../../packages/slidev-addon-tulip-live
+        version: link:../../packages/slidev-addon-tulip-lab-live
+      slidev-addon-tulip-lab-pages:
+        specifier: workspace:*
+        version: link:../../packages/slidev-addon-tulip-lab-pages
       slidev-theme-tulip-lab:
         specifier: workspace:*
         version: link:../../packages/slidev-theme-tulip-lab
@@ -53,6 +59,9 @@ importers:
       '@slidev/cli':
         specifier: 52.19.0
         version: 52.19.0(@nuxt/kit@3.21.11)(@oxc-project/types@0.156.0)(@types/markdown-it@14.2.0)(@types/node@22.20.1)(@vitejs/devtools-kit@0.4.12(@modelcontextprotocol/server@2.6.0)(cac@7.0.0)(srvx@0.12.7)(vite@8.2.6(@types/node@22.20.1)(esbuild@0.28.2)(jiti@2.7.0)(tsx@4.23.12)(yaml@2.9.0)))(@vue/compiler-sfc@3.5.42)(cac@7.0.0)(esbuild@0.28.2)(lightningcss@1.33.0)(markdown-it@14.3.4)(oxc-parser@0.131.0)(postcss@8.5.26)(rolldown@1.2.19)(srvx@0.12.7)(tsx@4.23.12)
+      slidev-addon-tulip-lab-pages:
+        specifier: workspace:*
+        version: link:../../packages/slidev-addon-tulip-lab-pages
       slidev-theme-tulip-lab:
         specifier: workspace:*
         version: link:../../packages/slidev-theme-tulip-lab
@@ -65,6 +74,9 @@ importers:
       '@slidev/cli':
         specifier: 52.19.0
         version: 52.19.0(@nuxt/kit@3.21.11)(@oxc-project/types@0.156.0)(@types/markdown-it@14.2.0)(@types/node@22.20.1)(@vitejs/devtools-kit@0.4.12(@modelcontextprotocol/server@2.6.0)(cac@7.0.0)(srvx@0.12.7)(vite@8.2.6(@types/node@22.20.1)(esbuild@0.28.2)(jiti@2.7.0)(tsx@4.23.12)(yaml@2.9.0)))(@vue/compiler-sfc@3.5.42)(cac@7.0.0)(esbuild@0.28.2)(lightningcss@1.33.0)(markdown-it@14.3.4)(oxc-parser@0.131.0)(postcss@8.5.26)(rolldown@1.2.19)(srvx@0.12.7)(tsx@4.23.12)
+      slidev-addon-tulip-lab-pages:
+        specifier: workspace:*
+        version: link:../../packages/slidev-addon-tulip-lab-pages
       slidev-theme-tulip-lab:
         specifier: workspace:*
         version: link:../../packages/slidev-theme-tulip-lab
@@ -72,9 +84,22 @@ importers:
         specifier: 3.5.42
         version: 3.5.42(typescript@6.0.3)
 
-  packages/create-tulip-slides: {}
+  packages/create-tulip-lab-slides: {}
 
-  packages/slidev-addon-tulip-live:
+  packages/slidev-addon-tulip-lab-live:
+    devDependencies:
+      tsx:
+        specifier: 4.23.12
+        version: 4.23.12
+
+  packages/slidev-addon-tulip-lab-pages:
+    dependencies:
+      qrcode.vue:
+        specifier: 3.10.0
+        version: 3.10.0(vue@3.5.42(typescript@6.0.3))
+      slidev-theme-tulip-lab:
+        specifier: '>=0.4.1 <0.5.0'
+        version: link:../slidev-theme-tulip-lab
     devDependencies:
       tsx:
         specifier: 4.23.12
@@ -82,6 +107,12 @@ importers:
 
   packages/slidev-theme-tulip-lab:
     dependencies:
+      '@fontsource/source-sans-3':
+        specifier: 5.3.0
+        version: 5.3.0
+      '@fontsource/source-serif-4':
+        specifier: 5.3.0
+        version: 5.3.0
       qrcode.vue:
         specifier: 3.10.0
         version: 3.10.0(vue@3.5.42(typescript@6.0.3))
@@ -90,7 +121,7 @@ importers:
         specifier: 4.23.12
         version: 4.23.12
 
-  packages/tulip-slidev-check:
+  packages/tulip-lab-slidev-check:
     dependencies:
       yaml:
         specifier: 2.9.0
@@ -101,15 +132,18 @@ importers:
       '@slidev/cli':
         specifier: 52.19.0
         version: 52.19.0(@nuxt/kit@3.21.11)(@oxc-project/types@0.156.0)(@types/markdown-it@14.2.0)(@types/node@22.20.1)(@vitejs/devtools-kit@0.4.12(@modelcontextprotocol/server@2.6.0)(cac@7.0.0)(srvx@0.12.7)(vite@8.2.6(@types/node@22.20.1)(esbuild@0.28.2)(jiti@2.7.0)(tsx@4.23.12)(yaml@2.9.0)))(@vue/compiler-sfc@3.5.42)(cac@7.0.0)(esbuild@0.28.2)(lightningcss@1.33.0)(markdown-it@14.3.4)(oxc-parser@0.131.0)(postcss@8.5.26)(rolldown@1.2.19)(srvx@0.12.7)(tsx@4.23.12)
-      slidev-addon-tulip-live:
+      slidev-addon-tulip-lab-live:
         specifier: workspace:*
-        version: link:../../packages/slidev-addon-tulip-live
+        version: link:../../packages/slidev-addon-tulip-lab-live
+      slidev-addon-tulip-lab-pages:
+        specifier: workspace:*
+        version: link:../../packages/slidev-addon-tulip-lab-pages
       slidev-theme-tulip-lab:
         specifier: workspace:*
         version: link:../../packages/slidev-theme-tulip-lab
-      tulip-slidev-check:
+      tulip-lab-slidev-check:
         specifier: workspace:*
-        version: link:../../packages/tulip-slidev-check
+        version: link:../../packages/tulip-lab-slidev-check
       vue:
         specifier: 3.5.42
         version: 3.5.42(typescript@6.0.3)
@@ -119,12 +153,15 @@ importers:
       '@slidev/cli':
         specifier: 52.19.0
         version: 52.19.0(@nuxt/kit@3.21.11)(@oxc-project/types@0.156.0)(@types/markdown-it@14.2.0)(@types/node@22.20.1)(@vitejs/devtools-kit@0.4.12(@modelcontextprotocol/server@2.6.0)(cac@7.0.0)(srvx@0.12.7)(vite@8.2.6(@types/node@22.20.1)(esbuild@0.28.2)(jiti@2.7.0)(tsx@4.23.12)(yaml@2.9.0)))(@vue/compiler-sfc@3.5.42)(cac@7.0.0)(esbuild@0.28.2)(lightningcss@1.33.0)(markdown-it@14.3.4)(oxc-parser@0.131.0)(postcss@8.5.26)(rolldown@1.2.19)(srvx@0.12.7)(tsx@4.23.12)
+      slidev-addon-tulip-lab-pages:
+        specifier: workspace:*
+        version: link:../../packages/slidev-addon-tulip-lab-pages
       slidev-theme-tulip-lab:
         specifier: workspace:*
         version: link:../../packages/slidev-theme-tulip-lab
-      tulip-slidev-check:
+      tulip-lab-slidev-check:
         specifier: workspace:*
-        version: link:../../packages/tulip-slidev-check
+        version: link:../../packages/tulip-lab-slidev-check
       vue:
         specifier: 3.5.42
         version: 3.5.42(typescript@6.0.3)
@@ -498,6 +535,12 @@ packages:
   '@floating-ui/utils@0.2.12':
     resolution: {integrity: sha512-HpCo8tmWzLVad5s2d19EhAz5zqrrQ6s69qd6moPMQvkOuSwDT1YgRfWSVuc4ennqrgv3OHppiOGMQ7oC13yIww==}
 
+  '@fontsource/source-sans-3@5.3.0':
+    resolution: {integrity: sha512-VrWixSgF93kOVSEkwjs9ImnAbxrBew4PgcnaJYEitG9TyJSwxjFUNJIgzB1XFP/acyAWcTDg7+sWe7JI8LTB9w==}
+
+  '@fontsource/source-serif-4@5.3.0':
+    resolution: {integrity: sha512-yQz8xmIgMzks8zQbpuca3UYtjxK798XCyQAGdDXmzBgvV7sdoK6d0YvE9F9kiYxORCEMRBgGZDZsSYcXj5KvwA==}
+
   '@hono/node-server@2.1.13':
     resolution: {integrity: sha512-/GunSCimhJKMmv3jREzs5qk1DlWxjETtyxlqsQBSEsG7LUUeVpD2VEwrDsCqU4jdedRodnhJpOHW/64iugnQiw==}
     engines: {node: '>=20'}
@@ -742,6 +785,11 @@ packages:
 
   '@pdf-lib/upng@1.0.1':
     resolution: {integrity: sha512-dQK2FUMQtowVP00mtIksrlZhdFXQZPC+taih1q4CvPZ5vqdxR/LKBaFg0oAfzd1GlHZXXSPdQfzQnt+ViGvEIQ==}
+
+  '@playwright/test@1.57.0':
+    resolution: {integrity: sha512-6TyEnHgd6SArQO8UO2OMTxshln3QMWBtPGrOCgs3wVEmQmwyuNtB10IZMfmYDE0riwNR1cu4q+pPcxMVtaG3TA==}
+    engines: {node: '>=18'}
+    hasBin: true
 
   '@polka/url@1.0.0-next.29':
     resolution: {integrity: sha512-wwQAWhWSuHaag8c4q/KN/vCoeOJYshAIvMQwD4GpSb3OiZklFfvAgmj0VCBBImRpuF/aFgIRzllXlVX93Jevww==}
@@ -1932,6 +1980,11 @@ packages:
   framesync@6.1.2:
     resolution: {integrity: sha512-jBTqhX6KaQVDyus8muwZbBeGGP0XgujBRbQ7gM7BRdS3CadCZIHiawyzYLnafYcvZIh5j8WE7cxZKFn7dXhu9g==}
 
+  fsevents@2.3.2:
+    resolution: {integrity: sha512-xiqMQR4xAeHTuB9uWm+fFRcIOgKBMiOBP+eXiyT7jsgVCq1bkVygt00oASowB7EdtpOHaaPgKt812P9ab+DDKA==}
+    engines: {node: ^8.16.0 || ^10.6.0 || >=11.0.0}
+    os: [darwin]
+
   fsevents@2.3.3:
     resolution: {integrity: sha512-5xoDfX+fL7faATnagmWPpbFtwh/R77WmMMqqHGS65C3vvB0YHrgF+B1YmZ3441tMj5n63k0212XNoJwzlhffQw==}
     engines: {node: ^8.16.0 || ^10.6.0 || >=11.0.0}
@@ -2590,6 +2643,16 @@ packages:
 
   plantuml-encoder@1.4.0:
     resolution: {integrity: sha512-sxMwpDw/ySY1WB2CE3+IdMuEcWibJ72DDOsXLkSmEaSzwEUaYBT6DWgOfBiHGCux4q433X6+OEFWjlVqp7gL6g==}
+
+  playwright-core@1.57.0:
+    resolution: {integrity: sha512-agTcKlMw/mjBWOnD6kFZttAAGHgi/Nw0CZ2o6JqWSbMlI219lAFLZZCyqByTsvVAJq5XA5H8cA6PrvBRpBWEuQ==}
+    engines: {node: '>=18'}
+    hasBin: true
+
+  playwright@1.57.0:
+    resolution: {integrity: sha512-ilYQj1s8sr2ppEJ2YVadYBN0Mb3mdo9J0wQ+UuDhzYqURwSoW4n1Xs5vs7ORwgDGmyEh33tRMeS8KhdkMoLXQw==}
+    engines: {node: '>=18'}
+    hasBin: true
 
   points-on-curve@0.2.0:
     resolution: {integrity: sha512-0mYKnYYe9ZcqMCWhUjItv/oHjvgEsfKvnUTg8sAtnHr3GVy7rGkXCb6d5cSyqrWqL4k81b9CPg3urd+T7aop3A==}
@@ -3565,6 +3628,10 @@ snapshots:
 
   '@floating-ui/utils@0.2.12': {}
 
+  '@fontsource/source-sans-3@5.3.0': {}
+
+  '@fontsource/source-serif-4@5.3.0': {}
+
   '@hono/node-server@2.1.13(hono@4.13.28)':
     dependencies:
       hono: 4.13.28
@@ -3785,6 +3852,10 @@ snapshots:
   '@pdf-lib/upng@1.0.1':
     dependencies:
       pako: 1.0.11
+
+  '@playwright/test@1.57.0':
+    dependencies:
+      playwright: 1.57.0
 
   '@polka/url@1.0.0-next.29': {}
 
@@ -5395,6 +5466,9 @@ snapshots:
     dependencies:
       tslib: 2.4.0
 
+  fsevents@2.3.2:
+    optional: true
+
   fsevents@2.3.3:
     optional: true
 
@@ -6171,6 +6245,14 @@ snapshots:
       pathe: 2.0.3
 
   plantuml-encoder@1.4.0: {}
+
+  playwright-core@1.57.0: {}
+
+  playwright@1.57.0:
+    dependencies:
+      playwright-core: 1.57.0
+    optionalDependencies:
+      fsevents: 2.3.2
 
   points-on-curve@0.2.0: {}
 

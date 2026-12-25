@@ -1,0 +1,51 @@
+{
+  "name": "slidev-addon-tulip-lab-pages",
+  "version": "0.4.1",
+  "description": "Reusable TULIP Lab speaker, Deakin, academy, collaboration, questions, and contact pages for Slidev.",
+  "type": "module",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/tulip-lab/templatex.git",
+    "directory": "slidev/packages/slidev-addon-tulip-lab-pages"
+  },
+  "bugs": {
+    "url": "https://github.com/tulip-lab/templatex/issues"
+  },
+  "homepage": "https://github.com/tulip-lab/templatex/tree/main/slidev/packages/slidev-addon-tulip-lab-pages",
+  "files": [
+    "layouts",
+    "assets",
+    "utils",
+    "LICENSE",
+    "LICENSE-BRAND-ASSETS.md",
+    "ASSET-NOTICES.md",
+    "README.md"
+  ],
+  "scripts": {
+    "test": "tsx --test tests/*.test.ts"
+  },
+  "dependencies": {
+    "qrcode.vue": "3.10.0"
+  },
+  "peerDependencies": {
+    "slidev-theme-tulip-lab": ">=0.4.1 <0.5.0"
+  },
+  "publishConfig": {
+    "access": "public"
+  },
+  "devDependencies": {
+    "tsx": "4.23.12"
+  },
+  "engines": {
+    "node": ">=20",
+    "slidev": ">=52.0.0"
+  },
+  "slidev": {},
+  "keywords": [
+    "slidev",
+    "slidev-addon",
+    "presentation",
+    "tulip-lab"
+  ]
+}
